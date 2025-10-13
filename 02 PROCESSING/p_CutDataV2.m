@@ -29,11 +29,24 @@ str_type = 'vector';
 v_cutl = [0.01 0.2];
 % Inter Pulse Interval in Seconds 
 s_IPI = 10; % Seconds 
+% For channel selection
+s_minChannels = 5;
 % Parameters for peak detection 
 v_FiltFreq = [1000 2500]; % Frequency to filter for peak detection
 s_int = 1000;  % Window size to validate the peaks 
 s_int2 = 500; 
 s_PeakDistance = 5; % Minimum distance in seconds between peaks
+% Parameters for threshold if using moving window 
+s_WinSize = 10; % winndow in secodns for moving window 
+s_threshold = 30; % Number of STD to use for the threshold
+s_valWindow = 0.01; % window in s to validate the peaks 
+% Parameters for the peak validation 
+% Amplitude validation 
+s_valSTD = 1;
+% Distance Validation
+s_tol = 1; % Tolerance in s of the distance
+%% Error TRack 
+v_error = [];
 %% Check all the files in the folder 
 for idx =1:length(c_Files)
     % Progress bar 
@@ -69,18 +82,51 @@ for idx =1:length(c_Files)
     c_cut = cell(s_size(1),2);
     % Estimate the number of pulses 
     s_NP = round((s_size(2)/s_SRate)/s_IPI);
-   % Select a channel to perform the peak detection 
-   fprintf ('Selecting a channel for the peak detection, this really takes a long time ...  \n I hope it is workth the wait, I mean according to math it should \n')
-   [~,I]= maxk(max(m_data'),5);
-   fprintf('OMG, cutting the channel also takes a while, I really hope this takes minutes of the code... \n')
-   v_DetetChan = m_data(I(end),:);
-   fprintf('Should be done now \n')
-   % Peak detection in the channel with the most activity.
+   %% Channel Selection 
+   
+   % fprintf ('Selecting a channel for the peak detection, this really takes a long time ...  \n I hope it is workth the wait, I mean according to math it should \n')
+   % [~,I]= maxk(max(m_data'),5);
+   % fprintf('OMG, cutting the channel also takes a while, I really hope this takes minutes of the code... \n')
+   % v_DetetChan = m_data(I(end),:);
+   % fprintf('Should be done now \n')
+
+   v_std = std(m_data,1,2)'; %get the standard deviation of the data
+   v_max = max(m_data'); % Get the max values od the data
+
+
+   [~,v_minVar] = sort(v_std); % Order to select the n channels with less deviation
+   v_minSTD = v_minVar(1:s_minChannels);
+
+   [~,v_maxSelect] = sort(v_max(v_minSTD));
+
+   v_DetetChan = m_data(v_minVar(v_maxSelect(end)),:);
+   
+   %% Peak detection in the channel with the most activity.
    try 
-       v_peaks = f_detectPeaks(v_DetetChan,s_SRate,v_FiltFreq,s_int,s_PeakDistance,s_NP);
+      % v_peaks = f_detectPeaks(v_DetetChan,s_SRate,v_FiltFreq,s_int,s_PeakDistance,s_NP);
+      v_peaks = f_PeakMovWindow (v_DetetChan,s_SRate,s_WinSize,s_threshold,s_NP,s_valWindow);
    catch 
+       v_error = [v_error idx];
        continue 
    end 
+   %% Validate Peaks 
+   %%%&% Amplitude validation 
+   v_PAmp = v_DetetChan(v_peaks); 
+   s_meanAmp = mean(v_PAmp); 
+   s_STDAmp = std(v_PAmp); 
+   % Define Threshold 
+   s_ValThresholdPos = s_meanAmp+(s_STDAmp*s_valSTD); 
+   s_ValThresholdNeg = s_meanAmp-(s_STDAmp*s_valSTD); 
+   % Eliminate values over and under the threshold 
+   v_peaks(v_DetetChan(v_peaks)>=s_ValThresholdPos) =[]; 
+   v_peaks(v_DetetChan(v_peaks)<=s_ValThresholdNeg) =[];
+   %%%&% Distance validation 
+   v_Diff = diff(v_peaks);
+   s_tolSamp = s_tol*s_SRate;
+   v_mod = mod(v_Diff,s_tolSamp);
+   s_Step = mode(v_Diff-v_mod);
+   v_Rem = find(abs(v_Diff - s_Step) > s_tolSamp);
+   v_peaks(v_Rem) = [];
    %% Peak correction for FUS 
    % if b_Elec
    % else

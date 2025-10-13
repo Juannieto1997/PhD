@@ -14,9 +14,9 @@ addpath('C:\Users\Juan\Documents\GitHub\PhD\FUNCTIONS')
 str_ext= 'RawData.mat';
 % Variables for filter
 str_typeF = 'bandstopiir'; % badstopiir to remove 50Hz noice, IIR (not good for phase analysis)
-v_FreqBand1 = [35 40]; % First cut of the filter
-v_FreqBand2 = [60 65]; % Second cut of the filter 
-s_RippleBand = 1; % ripple in db used the same for both ripples
+v_FreqBand1 = [37 40]; % First cut of the filter
+v_FreqBand2 = [60 63]; % Second cut of the filter 
+s_RippleBand = 0.1; % ripple in db used the same for both ripples
 s_Attenuation = 70; %dB 
 str_Des = 'ellip';
 % FFTFilt 
@@ -40,24 +40,24 @@ for idx = 1:length(c_Files)
     [m_Data,stru_Header,s_SampRate] = f_ReadRawData(str_fullpath);
     % Creating Filter (Necesary in each iteration in case of different Sampling rates)
    %% Filter degins for elipitical filter 
-    % fprintf ('Designing filter this will take a while... \n')
-   % d = designfilt(str_typeF, ...       % Response type
-   %     'PassbandFrequency1',v_FreqBand1(1), ...    % Frequency constraints
-   %     'StopbandFrequency1',v_FreqBand1(2), ...
-   %     'StopbandFrequency2',v_FreqBand2(1), ...
-   %     'PassbandFrequency2',v_FreqBand2(2), ...
-   %     'PassbandRipple1',s_RippleBand, ...         % Magnitude constraints
-   %     'StopbandAttenuation',s_Attenuation, ...
-   %     'PassbandRipple2',s_RippleBand, ...
-   %     'DesignMethod','ellip', ...      % Design method
-   %     'MatchExactly','both', ...       % Design method options
-   %     'SampleRate',s_SampRate);               % Sample rate
-   %  fprintf ('ok, it was actually fast I was worried.  \n')
-   %  fprintf ('Now this is the long part! time to filter the data \n')
-   %  % Filtering data twice to prevent phase movement. 
-   %  m_Data = filter(d,m_Data(:,1:end)'); 
-   %  m_Data = filter(d,m_Data(end:-1:1,:)); 
-   %  m_Data = m_Data(end:-1:1,:)';
+    fprintf ('Designing filter this will take a while... \n')
+   d = designfilt(str_typeF, ...       % Response type
+       'PassbandFrequency1',v_FreqBand1(1), ...    % Frequency constraints
+       'StopbandFrequency1',v_FreqBand1(2), ...
+       'StopbandFrequency2',v_FreqBand2(1), ...
+       'PassbandFrequency2',v_FreqBand2(2), ...
+       'PassbandRipple1',s_RippleBand, ...         % Magnitude constraints
+       'StopbandAttenuation',s_Attenuation, ...
+       'PassbandRipple2',s_RippleBand, ...
+       'DesignMethod','ellip', ...      % Design method
+       'MatchExactly','both', ...       % Design method options
+       'SampleRate',s_SampRate);               % Sample rate
+    fprintf ('ok, it was actually fast I was worried.  \n')
+    fprintf ('Now this is the long part! time to filter the data \n')
+    % Filtering data twice to prevent phase movement. 
+    m_Data = filter(d,m_Data(:,1:end)'); 
+    m_Data = filter(d,m_Data(end:-1:1,:)); 
+    m_Data = m_Data(end:-1:1,:)';
   %% FFT filter 
    % for idx = 1:size(m_Data,1)
    % m_Data(idx,:) = f_FFTfilt(m_Data(idx,:),s_SampRate,v_freq);
