@@ -5,15 +5,21 @@
 % DO NOT clear all the variables since they are requiered to continue with
 % the code (p_CutDataV2)
 close all; 
-s_IPI = 20; % Inter pulse interval in seconds. 
+s_IPI = 15.0002; % Inter pulse interval in seconds. 
 %% Plot initial detection for validation 
-v_time = [0:length(v_data)-1]/s_SampRate; % Time in s 
+v_time = [0:length(v_DetetChan)-1]/s_SRate; % Time in s 
 figure
 % Plot the channel and the found peaks for stimulation 
-plot(v_time,v_data); 
+plot(v_time,v_DetetChan); 
 hold on 
-plot(v_time(v_locs),v_data(v_locs),'*r')
+plot(v_time(v_peaks),v_DetetChan(v_peaks),'*r')
 %% Manually update stimulation points 
-s_first = find(v_time ==24.4488); % CHANGE to the time of first stim 
-v_locs = [s_first:s_IPI*s_SampRate:length(v_data)]; % set all the peaks acording to IPI
-plot(v_time(v_locs),v_data(v_locs),'*g') % Plpt the new locations
+s_first = find(v_time ==2.0489); % CHANGE to the time of first stim 
+v_locs = [s_first:s_IPI*s_SRate:length(v_DetetChan)]; % set all the peaks acording to IPI
+plot(v_time(v_locs),v_DetetChan(v_locs),'*g') % Plpt the new locations
+%%
+v_DetetChan=m_data(45,:);
+v_peaks = f_PeakMovWindow (v_DetetChan(1:end-10),s_SRate,s_WinSize,s_threshold,s_NP,s_valWindow);
+%%
+v_peaks = v_locs;
+v_peaks(7:end)=[];

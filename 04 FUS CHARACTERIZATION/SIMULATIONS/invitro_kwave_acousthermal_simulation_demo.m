@@ -14,11 +14,11 @@ addpath('C:\Users\Juan\Documents\MATLAB\k-Wave')
 % =========================================================================
 
 tx_freq = 2.24e6;              % Hz
-tx_emitted_ac_power = 50;   % W -> I went with a ridiculously high value just so that you can see clear temperature elevation a 1MHz
+tx_emitted_ac_power = 3.283034019;   % W -> I went with a ridiculously high value just so that you can see clear temperature elevation a 1MHz
 FUS_on_time = 400e-6;       % (BHTE) set source on time -> Pulse duration [s]
 FUS_off_time = 1e-2;        % (BHTE) set source off time [s] -> Post-stim cooling simulated duration
 axial_tx_offset = 0;        % m -> Vertical transducer offset
-freefield = false;
+freefield = true;
 
 disp('=========================================================================');
 disp(join(['Running sim at ' sprintf('%0.0e', tx_freq) 'Hz, ' sprintf('%0.0e', tx_emitted_ac_power) 'W acoustic power' newline 'Tx z offset: ' sprintf('%0.0e', axial_tx_offset) 'm'], ''))
@@ -152,6 +152,8 @@ yline(z_vec_AS(cell_location_index), 'r', LineWidth=2)
 xlabel('x (radial) position [m]');
 ylabel('z (axial) position [m]');
 axis image
+
+
 
 % %% ---- Time array ----
 

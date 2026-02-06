@@ -1,4 +1,4 @@
-function f_MeanCompleteMatriz (m_Data,c_channels,str_savepath,str_slice,v_Lims)
+function f_MeanCompleteMatriz (m_Data,c_channels,str_savepath,str_slice,v_Lims,v_Xlim)
 %% Create figure
 f= figure();
 for i = 1:144
@@ -62,9 +62,11 @@ end
         'C11','D11','E11','F11','G11','H11','J11','K11',...
         'D12','E12','F12','G12','H12','J12'};
 
+    % Calculate N 
+    str_n = num2str(size(m_Data{1,1},1)); 
     % Title
     annotation(f, 'textbox', [0.100,0.7,0.2,0.2], 'String',...
-        str_slice,...
+        strcat(str_slice,' N= ',str_n),...
         'FitBoxToText','on',...
         'EdgeColor','k',...
         'LineStyle','none',...
@@ -79,10 +81,15 @@ end
         [~,s_IndxCell] = find(strcmp(cll_ChannOrder,str_currChannel)==1);
         s_CorresPlot = v_ChanIndx(s_IndxCell);
         try
-        %plot(a_plots(s_CorresPlot),v_time,m_CurrData','Color',[0 53 85]/255,v_time,mean(m_CurrData),'Color',[0 0 0],'LineWidth',1);
-        plot(a_plots(s_CorresPlot),v_time,mean(m_CurrData)-mean(mean(m_CurrData)),'Color',[95 15 64]/255,'LineWidth',2);
-        %plot(a_plots(s_CorresPlot),v_time,(m_CurrData(3,:)),'Color',[0 16 199]/255,'LineWidth',3);
-        %plot(a_plots(s_CorresPlot),v_time,m_CurrData,'Color',[95 15 64]/255,'LineWidth',2);
+            %plot(a_plots(s_CorresPlot),v_time,m_CurrData','Color',[0 53 85]/255,v_time,mean(m_CurrData),'Color',[0 0 0],'LineWidth',1);
+            %plot(a_plots(s_CorresPlot),v_time,(m_CurrData(3,:)),'Color',[0 16 199]/255,'LineWidth',3);
+            if size(m_CurrData,1) > 1
+                v_baseline = mean(m_CurrData(:,1:10)');
+                m_CurrData = m_CurrData-v_baseline';
+                plot(a_plots(s_CorresPlot),v_time,mean(m_CurrData)-mean(mean(m_CurrData)),'Color',[95 15 64]/255,'LineWidth',2);
+            else
+                plot(a_plots(s_CorresPlot),v_time,m_CurrData,'Color',[95 15 64]/255,'LineWidth',2);
+            end
         catch
             continue
         end
@@ -97,6 +104,7 @@ end
             'LineStyle','none');
     end
     linkaxes(a_plots,'xy')
+    xlim(v_Xlim)
     % str_savepath1 = fullfile(str_savepath,strcat(str_slice,'.svg'));
     % print(gcf,'-vector','-dsvg',str_savepath1)
     str_savepath2 = fullfile(str_savepath,strcat(str_slice,'.png'));

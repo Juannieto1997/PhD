@@ -5,7 +5,7 @@
 %clear workspace
 clc;close all; clear; 
 %add functions folder to workspace 
-addpath('C:\Users\Juan\Documents\GitHub\PhD\FUNCTIONS')
+addpath('C:\Users\Juan\Documents\GitHub\PhD\00 FUNCTIONS')
 %% Initialize Variables
 % Select folder using explorer
 [str_path]=uigetdir("D:\Data"); 
@@ -23,7 +23,11 @@ for idx = 1:length(c_Files)
     % Full name of the file 
     str_fullpath = fullfile(str_folder,str_file);
     % Load file into matlab
+    try
     [m_Data,stru_Header,s_SampRate] = f_ReadRawData(str_fullpath);
+    catch 
+        continue 
+    end 
     %% Save file into the folder
     %Define name to save the file 
     c_parts = split(str_file,'.'); 

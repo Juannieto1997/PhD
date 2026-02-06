@@ -16,6 +16,6 @@ v_remove = logical((v_freq > v_Rfreq(1)) .* (v_freq < v_Rfreq(2)) + (v_freq > v_
 % calculate the FFT
 v_FFT = fft(v_data);
 % Remove the selected data 
-v_FFT(v_remove) = v_FFT(v_remove)*10*exp(-10);
+v_FFT(v_remove) = v_FFT(v_remove)*10^(-10);
 % Calculate the inverse FFT
 v_Filter = real(ifft(v_FFT));

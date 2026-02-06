@@ -15,13 +15,14 @@ function v_peaks = f_PeakMovWindow (v_Channel,s_SampleRate,s_WinSize,s_threshold
 %% prepare variables for analysis 
 s_wimSamp = floor(s_WinSize*s_SampleRate); % Set the window as an integer in samples 
 s_len = length(v_Channel); % lengt of the data
-v_FiltFreq = [0.1 1000];
+v_FiltFreq = [40 60];
 s_NP = ceil(s_WinSize/s_IPI);
 v_peaks = [];
 %% prepare dedata 
 v_Filter = f_FFTfilt (v_Channel,s_SampleRate,v_FiltFreq); % filter data
 v_diff = diff(v_Filter); % Differentiate the signal
-v_cuad = v_diff.^2; % elevate to the square the data 
+%v_cuad = v_diff.^2; % elevate to the square the data 
+v_cuad = abs(v_Filter);
 %% cut data for peak detection 
 s_mod = mod(length(v_cuad),s_wimSamp); 
 v_lastWin = v_cuad(end-s_mod:end);

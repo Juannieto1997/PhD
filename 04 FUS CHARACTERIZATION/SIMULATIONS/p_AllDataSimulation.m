@@ -16,18 +16,18 @@
 clc; close all; clear all; beep off; 
 % Add necesary folders 
 dxf_domains_dir ='.\DXF_domains\'; % Data for the different medium
-addpath('C:\Users\Juan\Documents\GitHub\PhD\FUNCTIONS') % Functions folder
+addpath('C:\Users\Juan\Documents\GitHub\PhD\00 FUNCTIONS') % Functions folder
 addpath('C:\Users\Juan\Documents\MATLAB\k-Wave')
 %% Create constant variables 
 %CSV file location
-str_CSV = 'C:\Users\Juan\Documents\SecondBrain\PhD\Resources\Transducer Characterization\20240729\ScaleMeassurements.csv';
-str_SaveName = 'PressureSimulation2025603Free.mat'; % name of the file to save 
+str_CSV = "C:\Users\Juan\Documents\SecondBrain\PhD\Resources\Transducer Characterization\20240729\ScaleMeassurements.csv";
+str_SaveName = 'PressureSimulation20251124Free.mat'; % name of the file to save 
 
 % Properties 
 FUS_on_time = 400e-6;       % (BHTE) set source on time -> Pulse duration [s]
 FUS_off_time = 20;        % (BHTE) set source off time [s] -> Post-stim cooling simulated duration
-axial_tx_offset = 0;        % m -> Vertical transducer offset
-freefield = true;
+axial_tx_offset = -0.0015;        % m -> Vertical transducer offset
+freefield = false;
 
 % ---- Tx properties ----
 
@@ -61,10 +61,12 @@ v_Isapa = zeros(1,length(v_Freq));
 %% Parametes for focal Spot 
 s_dBFocal = -3;
 %% run the simulation for each value
-for idx = 114:length(v_Freq)
+for idx = 1:1
     %% update properties of the simulation
-    tx_freq = v_Freq(idx)*1000000;             % Hz
-    tx_emitted_ac_power = v_Inte(idx);   % W -> I went with a ridiculously high value just so that you can see clear temperature elevation a 1MHz
+    %tx_freq = v_Freq(idx)*1000000; % Hz
+    tx_freq = 2.24e6; 
+    %tx_emitted_ac_power = v_Inte(idx);   % W -> I went with a ridiculously high value just so that you can see clear temperature elevation a 1MHz
+    tx_emitted_ac_power = 3.283034019;
     if tx_emitted_ac_power == 0
         v_Pres(idx) = 0; 
         continue 
@@ -167,15 +169,15 @@ for idx = 114:length(v_Freq)
     end
 
     %% Domain vizualisation
-    % [C, ia, ic] = unique(medium.sound_speed);
-    % dom_viz = single(reshape(ic, size(medium.sound_speed))) .* ~single(source.p_mask);
+    [C, ia, ic] = unique(medium.sound_speed);
+    dom_viz = single(reshape(ic, size(medium.sound_speed))) .* ~single(source.p_mask);
 
-    % figure
-    % imagesc(x_vec_AS, z_vec_AS, dom_viz);
-    % yline(z_vec_AS(cell_location_index), 'r', LineWidth=2)
-    % xlabel('x (radial) position [m]');
-    % ylabel('z (axial) position [m]');
-    % axis image
+    figure
+    imagesc(x_vec_AS, z_vec_AS, dom_viz);
+    yline(z_vec_AS(cell_location_index), 'r', LineWidth=2)
+    xlabel('x (radial) position [m]');
+    ylabel('z (axial) position [m]');
+    axis image
     if freefield == true
         CFL = 0.14;
     else

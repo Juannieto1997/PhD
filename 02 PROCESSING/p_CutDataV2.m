@@ -38,11 +38,11 @@ s_int2 = 500;
 s_PeakDistance = 5; % Minimum distance in seconds between peaks
 % Parameters for threshold if using moving window 
 s_WinSize = 10; % winndow in secodns for moving window 
-s_threshold = 30; % Number of STD to use for the threshold
+s_threshold = 10; % Number of STD to use for the threshold
 s_valWindow = 0.01; % window in s to validate the peaks 
 % Parameters for the peak validation 
 % Amplitude validation 
-s_valSTD = 1;
+s_valSTD = 0.5;
 % Distance Validation
 s_tol = 1; % Tolerance in s of the distance
 %% Error TRack 
@@ -91,42 +91,49 @@ for idx =1:length(c_Files)
    % fprintf('Should be done now \n')
 
    v_std = std(m_data,1,2)'; %get the standard deviation of the data
-   v_max = max(m_data'); % Get the max values od the data
-
+   v_max = max(abs(m_data)'); % Get the max values od the data
+  
 
    [~,v_minVar] = sort(v_std); % Order to select the n channels with less deviation
-   v_minSTD = v_minVar(1:s_minChannels);
-
+   try
+       v_minSTD = v_minVar(1:s_minChannels);
+   catch 
+       continue 
+   end 
    [~,v_maxSelect] = sort(v_max(v_minSTD));
 
-   v_DetetChan = m_data(v_minVar(v_maxSelect(end)),:);
+   v_DetetChan = m_data(v_minVar(v_maxSelect(2)),:);
    
    %% Peak detection in the channel with the most activity.
    try 
-      % v_peaks = f_detectPeaks(v_DetetChan,s_SRate,v_FiltFreq,s_int,s_PeakDistance,s_NP);
-      v_peaks = f_PeakMovWindow (v_DetetChan,s_SRate,s_WinSize,s_threshold,s_NP,s_valWindow);
+       v_peaks = f_detectPeaks(v_DetetChan,s_SRate,v_FiltFreq,s_int,s_PeakDistance,s_NP);
+      %v_peaks = f_PeakMovWindow (v_DetetChan,s_SRate,s_WinSize,s_threshold,s_NP,s_valWindow);
    catch 
        v_error = [v_error idx];
        continue 
    end 
    %% Validate Peaks 
    %%%&% Amplitude validation 
-   v_PAmp = v_DetetChan(v_peaks); 
-   s_meanAmp = mean(v_PAmp); 
-   s_STDAmp = std(v_PAmp); 
-   % Define Threshold 
-   s_ValThresholdPos = s_meanAmp+(s_STDAmp*s_valSTD); 
-   s_ValThresholdNeg = s_meanAmp-(s_STDAmp*s_valSTD); 
-   % Eliminate values over and under the threshold 
-   v_peaks(v_DetetChan(v_peaks)>=s_ValThresholdPos) =[]; 
-   v_peaks(v_DetetChan(v_peaks)<=s_ValThresholdNeg) =[];
-   %%%&% Distance validation 
-   v_Diff = diff(v_peaks);
-   s_tolSamp = s_tol*s_SRate;
-   v_mod = mod(v_Diff,s_tolSamp);
-   s_Step = mode(v_Diff-v_mod);
-   v_Rem = find(abs(v_Diff - s_Step) > s_tolSamp);
-   v_peaks(v_Rem) = [];
+   if length(v_peaks)>1
+       v_PAmp = v_DetetChan(v_peaks);
+       if ~all(diff(v_PAmp)==0)
+           s_meanAmp = mean(v_PAmp);
+           s_STDAmp = std(v_PAmp);
+           % Define Threshold
+           s_ValThresholdPos = s_meanAmp+(s_STDAmp*s_valSTD);
+           s_ValThresholdNeg = s_meanAmp-(s_STDAmp*s_valSTD);
+           % Eliminate values over and under the threshold
+           v_peaks(v_DetetChan(v_peaks)>=s_ValThresholdPos) =[];
+           v_peaks(v_DetetChan(v_peaks)<=s_ValThresholdNeg) =[];
+       end
+       %%%&% Distance validation
+       v_Diff = diff(v_peaks);
+       s_tolSamp = s_tol*s_SRate;
+       v_mod = mod(v_Diff,s_tolSamp);
+       s_Step = mode(v_Diff-v_mod);
+       v_Rem = find(abs(v_Diff - s_Step) > s_tolSamp);
+       v_peaks(v_Rem) = [];
+   end
    %% Peak correction for FUS 
    % if b_Elec
    % else

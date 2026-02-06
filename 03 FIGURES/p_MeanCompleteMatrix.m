@@ -5,7 +5,7 @@
 %% Preparation of the workspace 
 clc, close all; clear; 
 % Add functio folder to the path
-addpath("C:\Users\Juan\Documents\GitHub\PhD\FUNCTIONS")
+addpath("C:\Users\Juan\Documents\GitHub\PhD\00 FUNCTIONS")
 %path fo save the figures
 str_saveFolder = uigetdir("D:\Figures\");
 % Define extention to look for 
@@ -43,7 +43,7 @@ for idx = 1:length(c_Files)
     % 
     % end
     % PLot Graph
-    f_MeanCompleteMatriz (c_data,c_chan,str_saveFolder,str_file(1:end-4),[-30 60])
+    f_MeanCompleteMatriz (c_data,c_chan,str_saveFolder,str_file(1:end-4),[-30 60],[0 0.06]*s_SRate)
     close all
 end 
 

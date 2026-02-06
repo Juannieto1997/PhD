@@ -23,8 +23,9 @@ function [s_eFPTime,s_eFPAmp, s_delay,s_beg,s_end,s_Duration,s_Slope]= f_FindPar
 %% Define initial variables 
 s_Baseline = mean(v_Data(v_Baseline(1):v_Baseline(2))); % Baseline of the channel 
 v_CentData = v_Data-s_Baseline; % Center data acording to the baseline
-s_win = 7; % Window to anallize fot the eFP 
-s_artCorr = 1.5; % Variable to remove the end of the artifact 
+s_win = 10; % Window to anallize fot the eFP 
+s_artCorr = 2; % Variable to remove the end of the artifact 
+s_filtSamp = 50;
 %% Calculate eFP 
 if s_eFP-s_win < s_Artifact+s_artCorr
     s_lim = s_Artifact+s_artCorr;
@@ -33,7 +34,9 @@ else
 end
 [~,s_timeStart] = min(abs(v_time-(s_lim)));
 [~,s_timeEnd] = min(abs(v_time-(s_eFP+s_win)));
+v_CentData = f_averageFilt(v_CentData,s_filtSamp);
 v_Win = v_CentData (s_timeStart:s_timeEnd); % Window to anallize the for the maximal point  
+s_Baseline = mean(v_CentData(v_Baseline(1):v_Baseline(2)));
 v_Wintime = v_time(s_timeStart:s_timeEnd); % Time of the window to analize
 [s_AmpMax,s_max] = max(abs(v_Win));
 s_maxTime = v_Wintime(s_max); 
@@ -53,10 +56,10 @@ v_Win = v_Win - s_Half;
 s_halfTime = v_Wintime(s_Half);
 s_Slp = (v_CentData(v_time==s_halfTime)-s_AmpMin)/(s_halfTime-s_minTime);
 %% Calculate end points 
-[~,s_timeStart] = min(abs(v_time-(s_eFP)));
+[~,s_timeStart] = min(abs(v_time-(s_maxTime)+1));
 v_Win = v_CentData (s_timeStart:end);
 v_Wintime = v_time(s_timeStart:end);
-v_Win = v_Win - s_AmpMin;
+%v_Win = v_Win - s_Baseline;
 [~,s_End] = min(abs(v_Win));
 s_End = v_Wintime(s_End);
 

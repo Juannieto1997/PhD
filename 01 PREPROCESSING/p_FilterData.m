@@ -41,27 +41,39 @@ for idx = 1:length(c_Files)
     % Creating Filter (Necesary in each iteration in case of different Sampling rates)
    %% Filter degins for elipitical filter 
     fprintf ('Designing filter this will take a while... \n')
-   d = designfilt(str_typeF, ...       % Response type
+   % d = designfilt(str_typeF, ...       % Response type
+   %     'PassbandFrequency1',v_FreqBand1(1), ...    % Frequency constraints
+   %     'StopbandFrequency1',v_FreqBand1(2), ...
+   %     'StopbandFrequency2',v_FreqBand2(1), ...
+   %     'PassbandFrequency2',v_FreqBand2(2), ...
+   %     'PassbandRipple1',s_RippleBand, ...         % Magnitude constraints
+   %     'StopbandAttenuation',s_Attenuation, ...
+   %     'PassbandRipple2',s_RippleBand, ...
+   %     'DesignMethod','ellip', ...      % Design method
+   %     'MatchExactly','both', ...       % Design method options
+   %     'SampleRate',s_SampRate);               % Sample rate
+
+   d = designfilt('bandstopfir', ...       % Response type
        'PassbandFrequency1',v_FreqBand1(1), ...    % Frequency constraints
        'StopbandFrequency1',v_FreqBand1(2), ...
        'StopbandFrequency2',v_FreqBand2(1), ...
        'PassbandFrequency2',v_FreqBand2(2), ...
-       'PassbandRipple1',s_RippleBand, ...         % Magnitude constraints
-       'StopbandAttenuation',s_Attenuation, ...
-       'PassbandRipple2',s_RippleBand, ...
-       'DesignMethod','ellip', ...      % Design method
-       'MatchExactly','both', ...       % Design method options
+       'DesignMethod','kaiserwin', ...         % Design method
+       'PassbandRipple1',s_RippleBand,...
+       'StopbandAttenuation',s_Attenuation,...
+       'PassbandRipple2',s_RippleBand,...
        'SampleRate',s_SampRate);               % Sample rate
+
     fprintf ('ok, it was actually fast I was worried.  \n')
     fprintf ('Now this is the long part! time to filter the data \n')
     % Filtering data twice to prevent phase movement. 
-    m_Data = filter(d,m_Data(:,1:end)'); 
-    m_Data = filter(d,m_Data(end:-1:1,:)); 
-    m_Data = m_Data(end:-1:1,:)';
+    % m_Data = filter(d,m_Data(:,1:end)'); 
+    % m_Data = filter(d,m_Data(end:-1:1,:)); 
+    % m_Data = m_Data(end:-1:1,:)';
   %% FFT filter 
-   % for idx = 1:size(m_Data,1)
-   % m_Data(idx,:) = f_FFTfilt(m_Data(idx,:),s_SampRate,v_freq);
-   % end 
+   for idx = 1:size(m_Data,1)
+   m_Data(idx,:) = f_FFTfilt(m_Data(idx,:),s_SampRate,v_freq);
+   end 
    %% crop and save
     s_samp2crop = s_MinToCrop*60*s_SampRate+1;
     m_Data = m_Data(:,s_samp2crop:end);

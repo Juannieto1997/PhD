@@ -9,7 +9,7 @@ addpath("C:\Users\Juan\Documents\GitHub\PhD\FUNCTIONS")
 [str_path]=uigetdir("D:");
 % get all folders ending with "RawData.mat"
 % Extetion to look for
-str_ext = 'eFP.mat';
+str_ext = 'Params.mat';
 [st_Files] = f_SearchFiles (str_path,str_ext);
 % Excel file with the experiment information 
 str_exc = 'C:\Users\Juan\Desktop\FUS Success.xlsx'; 

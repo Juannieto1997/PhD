@@ -16,7 +16,7 @@ tx_emitted_ac_power = 0.82;   % W -> I went with a ridiculously high value just 
 FUS_on_time = 200e-6;       % (BHTE) set source on time -> Pulse duration [s]
 FUS_off_time = 1;        % (BHTE) set source off time [s] -> Post-stim cooling simulated duration
 axial_tx_offset = 0;        % m -> Vertical transducer offset
-freefield = false;
+freefield = true;
 
 disp('=========================================================================');
 disp(join(['Running sim at ' sprintf('%0.0e', tx_freq) 'Hz, ' sprintf('%0.0e', tx_emitted_ac_power) 'W acoustic power' newline 'Tx z offset: ' sprintf('%0.0e', axial_tx_offset) 'm'], ''))

@@ -2,14 +2,14 @@ clear all;
 close all;
 
 %% Paramètres
-cd('C:\Users\Juan\Downloads\RE__Question_about_Hydrophone_+_meeting\temp');
+cd('F:\Data\PRESURE MAPS\20240911\22MHz\xz');
 %fileformat = 'scanTestZ%03dX%03d.txt';
-fileformat = 'scanZ%03dY%03d.txt';
+fileformat = 'scanZ%03dx%03d.txt';
 focal = 50;
 
 % nombre de lignes et colonnes acquises
-n_row = 60; % <-- deuxieme variable
-n_col = 40; % <-- premiere variable
+n_row = 61; % <-- deuxieme variable
+n_col = 41; % <-- premiere variable
 
 hydrophoneSensitivity = 4.2e-7; % V/Pa
 
@@ -184,7 +184,7 @@ savefig(fig4,'testPrms.fig')
 %% Plot Max en Echelle Log
 
 max_array_norm = max_array/(max(max(max_array)));
-max_array_dB = 20*log10(max_array_norm);
+max_array_dB = real(20*log10(max_array_norm));
 
 % axes
 y = (-floor(n_col/2)*dz:dz:floor(n_col/2)*dz) + z0;
@@ -233,6 +233,7 @@ set(gca,'YTickLabel',axisLabel(end:-1:1));
 xlabel('Transducer width, \itx\rm (mm)','fontsize',20)
 ylabel('US propagation axis, \itz\rm (mm)','fontsize',20)
 set(gca,'fontsize',20)
+max_p = max(max(max_array));
 str = sprintf('p_{sp} = %.2f MPa', max_p)
 title(str)
 c = colorbar;
@@ -317,7 +318,7 @@ savefig(fig7,'Z.fig')
 % myfiguresize = [left-1, bottom, width+1, height];
 
 
-
+max_array_dB = real(max_array_dB)
 fig6 = figure(6)
 fig6.Position = [520 51 908 747];
 pos=get(gcf,'Position');
