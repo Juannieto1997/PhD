@@ -2,7 +2,7 @@
 % Updated version for the movie. 
 clc; close all; clear; 
 addpath C:\Users\Juan\Documents\GitHub\PhD\FUNCTIONS
-str_file = "D:\Add\20250711S20003CutSegments.mat";
+str_file = "C:\Users\Juan\Desktop\SendKareen\20250711S20000CutSegments.mat";
 str_Img = "F:\Data\USEXP\MC_MCD\20250711\20250711S2.png";
 %str_filename = strcat('20250211S1-FUS-D7-N',num2str(size(m_data,1)),'-800us-700mV-IPI15s-Long');
 str_filename = strcat('20250711S2');

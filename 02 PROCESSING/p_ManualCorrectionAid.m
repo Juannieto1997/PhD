@@ -5,7 +5,7 @@
 % DO NOT clear all the variables since they are requiered to continue with
 % the code (p_CutDataV2)
 close all; 
-s_IPI = 15.0002; % Inter pulse interval in seconds. 
+s_IPI = 20.03; % Inter pulse interval in seconds. 
 %% Plot initial detection for validation 
 v_time = [0:length(v_DetetChan)-1]/s_SRate; % Time in s 
 figure
@@ -14,7 +14,7 @@ plot(v_time,v_DetetChan);
 hold on 
 plot(v_time(v_peaks),v_DetetChan(v_peaks),'*r')
 %% Manually update stimulation points 
-s_first = find(v_time ==2.0489); % CHANGE to the time of first stim 
+s_first = find(v_time ==18.8503); % CHANGE to the time of first stim 
 v_locs = [s_first:s_IPI*s_SRate:length(v_DetetChan)]; % set all the peaks acording to IPI
 plot(v_time(v_locs),v_DetetChan(v_locs),'*g') % Plpt the new locations
 %%

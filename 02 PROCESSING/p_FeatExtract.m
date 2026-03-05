@@ -6,6 +6,7 @@
 clc; close all; clear % clear workspace 
 % Paths and File type 
 str_FunctPath = 'C:\Users\Juan\Documents\GitHub\PhD\00 FUNCTIONS'; % Folder with functions 
+addpath(str_FunctPath)
 str_Ext = 'CutSegments.mat'; % Extension of the files to search for
 str_Save = 'Params.mat';
 % Functional variables 
@@ -18,8 +19,8 @@ s_StimTime = 10; % time for the artifact in miliseconds
 s_peakTime = 15; % Aproximate time of the maximal response in ms 
 v_BaselineTime = [2 5];% time of for the baseline in ms 
 %% Params for manual changes 
- %str_ModSlices = {'20240426S2'};
- %str_modChanns = {{'D8'}};
+ str_ModSlices = {'20240313S1','20240321S2','20240417S3','20240424S3','20240516S2','20241028S2','20241029S4','20241204S2','20250711S2'};
+ str_modChanns = {{'E7'},{'G7'},{'k7'},{'E3'},{'H3'},{'E5'},{'K7'},{'H7'},{'F6'}};
 %% Select Files to use
 [str_path]=uigetdir("D:"); % Select directory 
 [c_Files] = f_SearchFiles (str_path,str_Ext); % Select the files with the correct extension

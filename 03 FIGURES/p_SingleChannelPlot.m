@@ -1,7 +1,7 @@
 clc; close all; clear; 
 addpath C:\Users\Juan\Documents\GitHub\PhD\FUNCTIONS
 %str_file = 'E:\Data\USEXP\MC_RAW\20250211\20250211S1016CutSegments.mat';
-str_file = "D:\SELECTED DATA\20241204S20009CutSegments.mat";
+str_file = "C:\Users\Juan\Desktop\SendKareen\20250711S20001CutSegments.mat";
 str_chann = 'G8'; 
 
 load(str_file)

@@ -1,4 +1,4 @@
-%% p_ManualComplete
+%% p_SingleFileMatrix
 % Create the view of the a single file
 clc; close all; clear; 
 addpath C:\Users\Juan\Documents\GitHub\PhD\FUNCTIONS

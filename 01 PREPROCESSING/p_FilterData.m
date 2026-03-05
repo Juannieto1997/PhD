@@ -4,7 +4,7 @@
 %% Prepare workspace 
 clc;close all; clear; 
 %add functions folder to workspace 
-addpath('C:\Users\Juan\Documents\GitHub\PhD\FUNCTIONS')
+addpath('C:\Users\Juan\Documents\GitHub\PhD\00 FUNCTIONS')
 %% Initialize Variables
 % Select folder using explorer
 [str_path]=uigetdir("D:\Data"); 
@@ -67,9 +67,9 @@ for idx = 1:length(c_Files)
     fprintf ('ok, it was actually fast I was worried.  \n')
     fprintf ('Now this is the long part! time to filter the data \n')
     % Filtering data twice to prevent phase movement. 
-    % m_Data = filter(d,m_Data(:,1:end)'); 
-    % m_Data = filter(d,m_Data(end:-1:1,:)); 
-    % m_Data = m_Data(end:-1:1,:)';
+    m_Data = filter(d,m_Data(:,1:end)');
+    m_Data = filter(d,m_Data(end:-1:1,:));
+    m_Data = m_Data(end:-1:1,:)';
   %% FFT filter 
    for idx = 1:size(m_Data,1)
    m_Data(idx,:) = f_FFTfilt(m_Data(idx,:),s_SampRate,v_freq);

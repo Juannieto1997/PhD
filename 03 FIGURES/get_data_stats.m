@@ -1,5 +1,5 @@
 clc;
-str_chann = 'G6';
+str_chann = 'F6';
 s_idx = find(contains(c_Channels,str_chann));
 
 v_amp = c_amp{s_idx};
