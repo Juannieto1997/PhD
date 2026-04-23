@@ -48,7 +48,7 @@ s_tol = 1; % Tolerance in s of the distance
 %% Error TRack 
 v_error = [];
 %% Check all the files in the folder 
-for idx =1:length(c_Files)
+for idx =11:length(c_Files)
     % Progress bar 
     f_Promsg (idx,length(c_Files))
     str_folder = c_Files(idx).folder; % folder of the file 

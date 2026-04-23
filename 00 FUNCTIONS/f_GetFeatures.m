@@ -13,7 +13,13 @@ for idxchan = 1:length(v_details)
     v_baseline = mean(m_data(:,1:10)');
     m_data = m_data-v_baseline';
     v_mean= mean(m_data);
-    [s_eFPTime,~, ~,~,~,~,~]= f_FindParams(v_mean,v_time,v_BaselineTime,s_StimTime,s_peakTime);
+    [s_eFPTime]= f_EstimateTime(v_mean,v_time,v_BaselineTime,s_StimTime,s_peakTime);
+    
+    % plot(v_time,v_mean)
+    % xline(s_eFPTime)
+    % pause(0.5)
+    % close all
+
     % Find the data for all the events on the channel
     [c_time{idxchan},c_amp{idxchan}, c_delay{idxchan},c_beg{idxchan},c_end{idxchan},c_dur{idxchan},c_slope{idxchan}]= ...
         f_FindParamsMat (m_data,v_time,v_BaselineTime,s_StimTime,s_eFPTime);

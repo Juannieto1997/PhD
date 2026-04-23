@@ -33,7 +33,7 @@ else
     s_lim =s_eFP-s_win;
 end
 [~,s_timeStart] = min(abs(v_time-(s_lim)));
-[~,s_timeEnd] = min(abs(v_time-(s_eFP+s_win)));
+[~,s_timeEnd] = min(abs(v_time-(v_time(s_timeStart)+s_win)));
 v_CentData = f_averageFilt(v_CentData,s_filtSamp);
 v_Win = v_CentData (s_timeStart:s_timeEnd); % Window to anallize the for the maximal point  
 s_Baseline = mean(v_CentData(v_Baseline(1):v_Baseline(2)));
