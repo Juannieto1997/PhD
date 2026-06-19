@@ -19,7 +19,7 @@ s_group = 11;str_unitsG = '(MPa)'; % How will the data be groupled (same paramet
 s_treat = 13; str_nameT = 'FUS Pulse Duration'; str_unitsT = '(us)';% what is chanign in each case
 s_Factor = 1000000; % Factor for unit correction 
 % Variables for plot
-str_Var = 'eFP Slope'; str_unitsV = '(ms)';str_param ='c_slope'; % Y label c_amp = amplitude; c_dur = Duration of eFP; c_delay = delay 
+str_Var = 'eFP Amplitude'; str_unitsV = '(uV)';str_param ='c_amp'; % Y label c_amp = amplitude; c_dur = Duration of eFP; c_delay = delay 
 v_DataBox = []; 
 v_TreaBox = [];
 % Organization Variables 

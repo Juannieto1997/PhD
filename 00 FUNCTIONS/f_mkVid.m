@@ -2,7 +2,7 @@ function f_mkVid(m_Data,m_bgd,c_channels,v_caxis,s_srate,s_FPS,str_filename)
 %% f_mkVid 
 % Function to make the video of the data over time based from Ivans
 % Code_Video_MEA.m
-% by Juan Nieto (2024)
+% by Juan Nieto (2024) Eddited from Ivan Suarez Original Function
 % INPUTS:
 %   m_Data      - Matrix with the data to show as a plot
 %   m_bgd       - 3d matrix containing the background image to plot
@@ -80,7 +80,7 @@ for i = 1:size(m_ElecData,3)
     cmap = linspace(v_caxis(1),v_caxis(2),800);
     caxis(v_caxis);
     ax.CLim = v_caxis;
-    set(iim2,'AlphaData',0.5); % Set Transparency 
+    set(iim2,'AlphaData',1); % Set Transparency 
     %% Title and axis 
     title(sprintf('%d msec',v_time(i)),'fontsize',22) % Display time 
     MyColorMap = colormap(ax,jet(800));

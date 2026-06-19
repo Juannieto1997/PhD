@@ -82,14 +82,16 @@ end
         s_CorresPlot = v_ChanIndx(s_IndxCell);
         try
             %plot(a_plots(s_CorresPlot),v_time,m_CurrData','Color',[0 53 85]/255,v_time,mean(m_CurrData),'Color',[0 0 0],'LineWidth',1);
-            %plot(a_plots(s_CorresPlot),v_time,(m_CurrData(3,:)),'Color',[0 16 199]/255,'LineWidth',3);
-            if size(m_CurrData,1) > 1
-                v_baseline = mean(m_CurrData(:,1:10)');
-                m_CurrData = m_CurrData-v_baseline';
-                plot(a_plots(s_CorresPlot),v_time,mean(m_CurrData)-mean(mean(m_CurrData)),'Color',[95 15 64]/255,'LineWidth',2);
-            else
-                plot(a_plots(s_CorresPlot),v_time,m_CurrData,'Color',[95 15 64]/255,'LineWidth',2);
-            end
+            plot(a_plots(s_CorresPlot),v_time,(m_CurrData(3,:)),'Color',[0 16 199]/255,'LineWidth',0.5);
+            % if size(m_CurrData,1) > 1
+            %     v_baseline = mean(m_CurrData(:,1:10)');
+            %     m_CurrData = m_CurrData-v_baseline';
+            %     %plot(a_plots(s_CorresPlot),v_time,mean(m_CurrData),'Color',[95 15 64]/255,'LineWidth',2);
+            %     plot(a_plots(s_CorresPlot),v_time,mean(m_CurrData),'Color',[0 53 85]/255,'LineWidth',2);
+            % else
+            %     plot(a_plots(s_CorresPlot),v_time,m_CurrData,'Color',[95 15 64]/255,'LineWidth',2);
+            %     plot(a_plots(s_CorresPlot),v_time,m_CurrData,'Color',[0 53 85]/255,'LineWidth',2);
+            % end
         catch
             continue
         end

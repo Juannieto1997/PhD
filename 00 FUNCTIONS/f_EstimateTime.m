@@ -25,3 +25,12 @@ v_Win = v_CentData (s_timeStart:s_timeEnd); % Window to anallize the for the max
 v_Wintime = v_time(s_timeStart:s_timeEnd); % Time of the window to analize
 [~,s_max] = max(abs(v_Win));
 s_eFPTime = v_Wintime(s_max); 
+% plot(v_time,v_CentData)
+% hold on 
+% plot(v_Wintime,v_Win)
+% yline(v_Win(s_max))
+% xline(v_Wintime(s_max))
+% pause(1)
+% close all
+
+

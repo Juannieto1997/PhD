@@ -43,8 +43,8 @@ s_maxTime = v_Wintime(s_max);
 %% Calculate Delay 
 s_Delay = s_maxTime-s_Artifact;
 %% Calculate Start and end points 
-[~,s_timeStart] = min(abs(v_time-(s_Artifact+s_artCorr)));
 [~,s_timeEnd] = min(abs(v_time-(s_maxTime)));
+[~,s_timeStart] = min(abs(v_time-(s_Artifact+s_artCorr)));
 v_Win = v_CentData (s_timeStart:s_timeEnd); % Window to anallize the for the begining of the Data  
 v_Wintime = v_time(s_timeStart:s_timeEnd); % Time of the window to analize
 [s_AmpMin,s_min] = min(abs(v_Win));
@@ -54,7 +54,14 @@ s_Half = (s_AmpMax-s_AmpMin)/2;
 v_Win = v_Win - s_Half;
 [~,s_Half] = min(abs(v_Win));
 s_halfTime = v_Wintime(s_Half);
-s_Slp = (v_CentData(v_time==s_halfTime)-s_AmpMin)/(s_halfTime-s_minTime);
+% if (s_halfTime==s_minTime)
+%     s_Slp = (s_AmpMax-s_AmpMin)/(s_maxTime-s_minTime);
+% else 
+%     s_Slp = (v_CentData(v_time==s_halfTime)-s_AmpMin)/(s_halfTime-s_minTime);
+% end 
+s_Slp = (s_AmpMax-s_AmpMin)/(s_maxTime-s_minTime);
+
+
 %% Calculate end points 
 [~,s_timeStart] = min(abs(v_time-(s_maxTime)+1));
 v_Win = v_CentData (s_timeStart:end);

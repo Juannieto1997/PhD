@@ -1,4 +1,4 @@
-%% p_MeanCompleteMatrix
+ %% p_MeanCompleteMatrix
 % Code to generate the figure with the complete matrix view of the mean
 % activity according to the trigger data. Allows to select one single file
 % and saving location.

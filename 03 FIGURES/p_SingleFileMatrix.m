@@ -2,7 +2,7 @@
 % Create the view of the a single file
 clc; close all; clear; 
 addpath C:\Users\Juan\Documents\GitHub\PhD\FUNCTIONS
-str_file = "D:\Add\20240516S20003CutSegments.mat";
+str_file ="C:\Users\juan\Desktop\All Data\20241029S40007CutSegments.mat";
 v_Rfreq = [45 55];
 
 load(str_file)
@@ -17,9 +17,9 @@ load(str_file)
 % end 
 
 
-f_MeanCompleteMatriz (c_cut,st_header.ChannOrder,'.\','20240426S2CutSegments',[0 2500])
-ylim([-10 30])
-xlim([0 2500])
+f_MeanCompleteMatriz (c_cut,st_header.ChannOrder,'.\','20241029S4CutSegments',[0 2500])
+ylim([-200 200])
+xlim([0 2100])
 idx = 1; 
 
 c_CurrData = c_cut{idx,1};
