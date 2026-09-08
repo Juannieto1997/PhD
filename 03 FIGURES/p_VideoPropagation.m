@@ -1,22 +1,22 @@
 %% p_ManualMatriz
 % Updated version for the movie. 
 clc; close all; clear; 
-addpath C:\Users\Juan\Documents\GitHub\PhD\FUNCTIONS
-str_file = "C:\Users\juan\Desktop\All Data\20240321S20002CutSegments.mat";
-str_Img = "F:\Data\USEXP\MC_MCD\20250711\20250711S2.png";
+addpath 'C:\Users\Juan\Documents\GitHub\PhD\00 FUNCTIONS'
+str_file = "C:\Users\juan\Desktop\Manually Validated Data\20250711S20010CutSegments.mat";
+str_Img = "C:\Users\Juan\Desktop\20240527S1.png";
 %str_filename = strcat('20250211S1-FUS-D7-N',num2str(size(m_data,1)),'-800us-700mV-IPI15s-Long');
-str_filename = strcat('Fig4-2-B');
+str_filename = strcat('Fig5-A');
 %str_filename = 'water-Elec-stim';
 
-v_duration = [0 60];%ms 
+v_duration = [0 100];%ms 
 
-m_bgd = imread(str_Img);
+%m_bgd = imread(str_Img);
 % m_bgd = imrotate(m_bgd,-90);
-m_bgd = m_bgd(615:1970,350:1700,:);
+%m_bgd = m_bgd(414:1115,235:924,:);
 m_bgd = ones(100,100,3);
 %imshow(m_bgd)
 load(str_file)
-v_caxis = [-5 15];
+v_caxis = [-50 30];
 s_FPS = 25; 
 v_Rfreq = [45 55];
 for idxc = 1:length(c_cut)

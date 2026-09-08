@@ -14,9 +14,9 @@ addpath('C:\Users\Juan\Documents\GitHub\PhD\00 FUNCTIONS')
 str_ext= 'RawData.mat';
 % Variables for filter
 str_typeF = 'bandstopiir'; % badstopiir to remove 50Hz noice, IIR (not good for phase analysis)
-v_FreqBand1 = [37 40]; % First cut of the filter
-v_FreqBand2 = [60 63]; % Second cut of the filter 
-s_RippleBand = 0.1; % ripple in db used the same for both ripples
+v_FreqBand1 = [0.01 0.1]; % First cut of the filter
+v_FreqBand2 = [1 1.1]; % Second cut of the filter 
+s_RippleBand = 0.01; % ripple in db used the same for both ripples
 s_Attenuation = 70; %dB 
 str_Des = 'ellip';
 % FFTFilt 

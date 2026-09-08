@@ -23,8 +23,8 @@ function [s_eFPTime,s_eFPAmp, s_delay,s_beg,s_end,s_Duration,s_Slope]= f_FindPar
 %% Define initial variables 
 s_Baseline = mean(v_Data(v_Baseline(1):v_Baseline(2))); % Baseline of the channel 
 v_CentData = v_Data-s_Baseline; % Center data acording to the baseline
-s_win = 10; % Window to anallize fot the eFP 
-s_artCorr = 2; % Variable to remove the end of the artifact 
+s_win = 1; % Window to anallize fot the eFP 
+s_artCorr = 0.4; % Variable to remove the end of the artifact 
 s_filtSamp = 50;
 %% Calculate eFP 
 if s_eFP-s_win < s_Artifact+s_artCorr

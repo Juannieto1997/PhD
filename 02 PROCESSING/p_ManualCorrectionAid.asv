@@ -1,0 +1,30 @@
+%% p_ManualCorrectionAid 
+% Temporal code to help witht the detection of the peaks when there is a
+% lot of noise in the channels. 
+%% Prepare workspace
+% DO NOT clear all the variables since they are requiered to continue with
+% the code (p_CutDataV2)
+close all; 
+s_IPI = 15.0008; % Inter pulse interval in seconds. 
+%% Plot initial detection for validation 
+v_time = [0:length(v_DetectChannel)-1]/s_SRate; % Time in s 
+figure
+% Plot the channel and the found peaks for stimulation 
+plot(v_time,v_DetectChannel); 
+hold on 
+plot(v_time(v_peaks),v_DetectChannel(v_peaks),'*r')
+%% Manually update stimulation points 
+s_first = find(v_time ==16.3057); % CHANGE to the time of first stim 
+%s_first = v_peaks(2);
+v_locs = ceil([s_first:s_IPI*s_SRate:length(v_DetectChannel)]); % set all the peaks acording to IPI
+plot(v_time(v_locs),v_DetectChannel(v_locs),'*g') % Plpt the new locations
+v_peaks = v_locs;
+%%
+idxChan = 10;
+v_DetectChannel=m_data(idxChan,:);
+v_peaks = f_PeakMovWindow (v_DetetChan(1:end-10),s_SRate,s_WinSize,s_threshold,s_NP,s_valWindow);
+v_peaks = unique(v_peaks);
+%%
+v_peaks = v_locs;
+v_peaks = sort(v_peaks);
+v_peaks(end-4)=[];

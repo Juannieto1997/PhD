@@ -82,14 +82,14 @@ for i = 1:size(m_ElecData,3)
     ax.CLim = v_caxis;
     set(iim2,'AlphaData',1); % Set Transparency 
     %% Title and axis 
-    title(sprintf('%d msec',v_time(i)),'fontsize',22) % Display time 
+    title(sprintf('%0.5f ms',v_time(i)),'fontsize',22) % Display time 
     MyColorMap = colormap(ax,jet(800));
     MyColorMap(321,:) = 1;
     colormap(ax,MyColorMap);
     c = colorbar(ax);
     set(c, 'ylim', v_caxis);
     c.Limits = [v_caxis];
-    title(c,'Voltage (\muV)','fontsize',22);
+    title(c,'MEA Voltage, \it V_{MEA} (\muV)','fontsize',22);
     xlabel('mm','fontsize',22);
     ylabel('mm','fontsize',22);
     set(gca,'fontsize',22,'XTick',0.5:1:8.5,'XTickLabel',str2mat('0','0.2','0.4','0.6','0.8','1.0','1.2','1.4','1.6'),'YTick',0.5:1:8.5,'YTickLabel',str2mat('1.6','1.4','1.2','1.0','0.8','0.6','0.4','0.2','0'));

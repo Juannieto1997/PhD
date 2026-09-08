@@ -16,7 +16,8 @@ str_ext = 'CutSegments.mat';
 %% for filter 
 v_FilFreq = [40 60];
 %% loading data 
-for idx = 1:length(c_Files)
+ for idx = 1:length(c_Files)
+   
     % progress message
     f_Promsg(idx,length(c_Files))
     % Define the file names 
@@ -43,7 +44,7 @@ for idx = 1:length(c_Files)
     % 
     % end
     % PLot Graph
-    f_MeanCompleteMatriz (c_data,c_chan,str_saveFolder,str_file(1:end-4),[-30 60],[0 0.06]*s_SRate)
+    f_MeanCompleteMatriz (c_data,c_chan,str_saveFolder,str_file(1:end-4),[-50 30],[0 0.31]*s_SRate)
     close all
 end 
 

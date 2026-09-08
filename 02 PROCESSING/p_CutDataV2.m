@@ -15,7 +15,7 @@ clc;close all; clear;
 addpath 'C:\Users\Juan\Documents\GitHub\PhD\FUNCTIONS'
 % Variables for files
 % Select folder using explorer
-[str_path]=uigetdir("D:")
+[str_path]=uigetdir("D:");
 % get all folders ending with "RawData.mat"
 % Extetion to look for
 str_ext = 'RawData.mat';
@@ -26,7 +26,7 @@ str_svExt = 'CutSegments.mat';
 %Triger type
 str_type = 'vector';
 % length of the segment to cut in seconds 
-v_cutl = [0.01 0.2];
+v_cutl = [0.01 1];
 % Inter Pulse Interval in Seconds 
 s_IPI = 10; % Seconds 
 % For channel selection
@@ -48,7 +48,7 @@ s_tol = 1; % Tolerance in s of the distance
 %% Error TRack 
 v_error = [];
 %% Check all the files in the folder 
-for idx =20:length(c_Files)
+ for idx =33:length(c_Files)
     % Progress bar 
     f_Promsg (idx,length(c_Files))
     str_folder = c_Files(idx).folder; % folder of the file 
@@ -104,14 +104,14 @@ for idx =20:length(c_Files)
 
    v_DetetChan = m_data(v_minVar(v_maxSelect(2)),:);
    
-   % %% Peak detection in the channel with the most activity.
-   % try 
-   %     v_peaks = f_detectPeaks(v_DetetChan,s_SRate,v_FiltFreq,s_int,s_PeakDistance,s_NP);
-   %    %v_peaks = f_PeakMovWindow (v_DetetChan,s_SRate,s_WinSize,s_threshold,s_NP,s_valWindow);
-   % catch 
-   %     v_error = [v_error idx];
-   %     continue 
-   % end 
+   %% Peak detection in the channel with the most activity.
+   try 
+       v_peaks = f_detectPeaks(v_DetetChan,s_SRate,v_FiltFreq,s_int,s_PeakDistance,s_NP);
+      %v_peaks = f_PeakMovWindow (v_DetetChan,s_SRate,s_WinSize,s_threshold,s_NP,s_valWindow);
+   catch 
+       v_error = [v_error idx];
+       continue 
+   end 
    %% Validate Peaks 
    % %%%&% Amplitude validation 
    % b_ceros = find(v_peaks);
@@ -165,21 +165,21 @@ for idx =20:length(c_Files)
    % %      end
    % %end
    % % Initialize cell to store data
-   % c_cut = cell(s_size(1),2);
-   % % Cut all the data according to the peaks found in the channel with the
-   % % most activity
-   % fprintf('Cutting all channels (Yes Finally although you guess it it is going to be long ) \n')
-   %  for idxChan = 1:s_size(1)
-   %      % Progress bar 
-   %      f_Promsg (idxChan,s_size(1))
-   %      v_data = m_data(idxChan,:);
-   %      [c_cut{idxChan,1},c_cut{idxChan,2}] = f_CutData (v_data,s_SRate,v_cutl.*s_SRate,str_type,v_peaks);
-   %  end 
-   %  fprintf('Saving data \n')
-   %  save(fullfile(str_folder,str_saveName),'c_cut','s_SRate','st_header','-v7.3')
-    figure()
-    plot(v_DetetChan)
-    title(str_filename)
-    pause(2)
-    close all
+   c_cut = cell(s_size(1),2);
+   % Cut all the data according to the peaks found in the channel with the
+   % most activity
+   fprintf('Cutting all channels (Yes Finally although you guess it it is going to be long ) \n')
+    for idxChan = 1:s_size(1)
+        % Progress bar 
+        f_Promsg (idxChan,s_size(1))
+        v_data = m_data(idxChan,:);
+        [c_cut{idxChan,1},c_cut{idxChan,2}] = f_CutData (v_data,s_SRate,v_cutl.*s_SRate,str_type,v_peaks);
+    end 
+    fprintf('Saving data \n')
+    save(fullfile(str_folder,str_saveName),'c_cut','s_SRate','st_header','-v7.3')
+    % figure()
+    % plot(v_DetetChan)
+    % title(str_filename)
+    % pause(2)
+    % close all
 end 

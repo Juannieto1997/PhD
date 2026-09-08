@@ -13,7 +13,7 @@ str_Raw = 'RawData.mat';
 %Triger type
 str_type = 'vector';
 % length of the segment to cut in seconds 
-v_cutl = [0.01 0.7];
+v_cutl = [0.01 1];
 
 
 
@@ -40,21 +40,21 @@ for idx = 1:length(c_scut)
 % m_notch = m_notch(end:-1:1,:)';
 % fprintf('Done! \n')
 
-% High pass filter 
-fi_HighPass = designfilt("highpassiir", ...  % Response type
-    SampleRate=s_SRate, ...           % Sample rate
-    StopbandFrequency=1, ...     % Frequency constraints
-    PassbandFrequency=1.5, ...
-    StopbandAttenuation=25, ...    % Magnitude constraints
-    PassbandRipple=1, ...
-    DesignMethod="butter", ...      % Design method
-    MatchExactly="passband" ...   % Design method options
-    );
-fprintf('Filtering Data this will take a while ... \n')
-m_Hi = filter(fi_HighPass,m_Data(:,1:end)');
-m_Hi = filter(fi_HighPass,m_Hi(end:-1:1,:));
-m_Hi = m_Hi(end:-1:1,:)';
-fprintf('Done! \n')
+% % High pass filter 
+% fi_HighPass = designfilt("highpassiir", ...  % Response type
+%     SampleRate=s_SRate, ...           % Sample rate
+%     StopbandFrequency=1, ...     % Frequency constraints
+%     PassbandFrequency=1.5, ...
+%     StopbandAttenuation=25, ...    % Magnitude constraints
+%     PassbandRipple=1, ...
+%     DesignMethod="butter", ...      % Design method
+%     MatchExactly="passband" ...   % Design method options
+%     );
+% fprintf('Filtering Data this will take a while ... \n')
+% m_Hi = filter(fi_HighPass,m_Data(:,1:end)');
+% m_Hi = filter(fi_HighPass,m_Hi(end:-1:1,:));
+% m_Hi = m_Hi(end:-1:1,:)';
+% fprintf('Done! \n')
 % 
 % 
 % %% Apply both Filters 
@@ -68,7 +68,7 @@ fprintf('Done! \n')
     for idxChan = 1:s_size(1)
         % Progress bar 
         f_Promsg (idxChan,s_size(1))
-        v_data = m_Hi (idxChan,:);
+        v_data = m_Data (idxChan,:);
         [c_cut{idxChan,1},c_cut{idxChan,2}] = f_CutData (v_data,s_SRate,v_cutl.*s_SRate,str_type,v_peaks);
     end 
 
